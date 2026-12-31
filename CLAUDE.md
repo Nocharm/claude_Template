@@ -1,50 +1,35 @@
-<!--
-이 파일은 claude-code-template seed.
+# CLAUDE.md
 
-[다운스트림 프로젝트 시작 시]
-1. `/init` 실행 — Project/Commands 섹션 자동 생성
-2. `/setup-from-template` 실행 — 사용 안 하는 import 라인 정리, 디자인 토큰 배치, 메타 문서 정리
+<!-- 여기에는 코드만 봐서는 모르는 것만 적는다. 200줄을 넘기지 않는다. 빈 절은 지운다. -->
 
-[이 템플릿 자체를 편집 중이라면]
-- 레포 성격, 구조, 편집 컨벤션은 docs/template/README.md 참고.
--->
+## Project
 
-## Working Style — 최우선 (모든 룰보다 먼저)
+_TODO: 무엇을 하는 프로젝트이고 누가 쓰는지 한두 문장. 명세 · 설계 문서가 있으면 경로._
 
-**모든 작업의 행동 기반.** 아래 도메인 룰과 충돌해도 이 가이드의 원칙이 우선한다.
+## Commands
 
-@rules/guidelines.md
+```bash
+# _TODO: 설치 · 개발 서버 · 테스트(전체 / 파일 하나) · 린트 · 타입 검사 · 빌드
+```
 
----
+## Architecture
 
-## Rules — 범용 (유지)
+_TODO: 구성 요소 사이의 경계와, 코드만 봐서는 까닭을 모르는 결정._
 
-@rules/common/comments.md
-@rules/common/naming.md
-@rules/common/git.md
-@rules/common/security.md
-@rules/common/error-handling.md
-@rules/common/dependencies.md
-@rules/common/documentation.md
-@rules/common/testing.md
+## 환경 제약
 
-## Rules — 백엔드/Docker (아니면 이 블록 삭제)
+로컬은 통과하는데 배포에서 깨지는 것(런타임 버전 · 네트워크 · 포트 · HTTPS 여부 등).
 
-배포/컨테이너 전제 규칙. 라이브러리·CLI·프론트 단독 프로젝트면 이 블록을 통째로 삭제한다.
+| 제약 | 코드에 반영하는 법 |
+|---|---|
+| _TODO_ | _TODO_ |
 
-@rules/backend/config.md
-@rules/backend/docker.md
-@rules/backend/sync-checklist.md
+## 같은 커밋에서 함께 움직이는 곳
 
-## Rules — 프론트엔드 (아니면 이 블록 삭제)
+하나를 고치면 다른 곳도 고쳐야 하는 묶음. 검사로 막을 수 있으면 `/harden`으로 옮기고 여기서 지운다.
 
-UI 컴포넌트 작성 규칙. 백엔드·라이브러리·CLI 단독 프로젝트면 이 블록을 통째로 삭제한다.
+- _TODO: 예) 새 권한 → 백엔드 목록 · 프런트 목록 · 번역 키_
 
-@rules/frontend/identifiers.md
+## Rules
 
-## Language-Specific Rules
-
-프로젝트에서 사용하는 언어만 남기고 나머지 줄은 삭제한다.
-
-@rules/languages/python.md
-@rules/languages/typescript.md
+`.claude/rules/`의 파일은 자동으로 실린다. `paths`가 없는 `working-style.md` · `git.md`는 늘, 나머지는 해당 파일을 다룰 때만. `working-style.md`가 다른 규칙과 플러그인 · 스킬의 기본 절차보다 먼저다.

@@ -1,0 +1,5 @@
+# Windows를 거친 CRLF가 리눅스 · Docker에서 스크립트를 깨뜨리지 않게 LF로 고정
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
