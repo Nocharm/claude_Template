@@ -5,7 +5,7 @@
 ## 2026-12-31
 
 - **Opus 5.6 기준 재구성**: bpm · sop-archivist가 실사용하며 줄인 규칙을 가져왔다. 모델이 기본으로 하는 문장은 빼고, `@import` 대신 `.claude/rules/` + `paths`로 언어 · Docker 규칙을 필요할 때만 싣는다. 폴더별 `CLAUDE.md`(bpm 방식)는 폴더 구조를 전제해 고르지 않았다.
-- **커맨드**: `/harden` 추가, `/sync-all`은 `/sync all`로, `/agile`은 기본 동작이 되어 삭제. 편집 직후 lint hook · 강제 푸시 확인 · LF 고정 추가.
+- **커맨드**: `/harden` 추가, `/sync-all`은 `/sync all`로, `/agile`은 기본 동작이 되어 삭제. 편집 직후 lint hook · 강제 푸시 확인 · LF 고정 추가. 강제 푸시 확인은 실수 방지용이고 모든 형태를 막지는 못한다(확실한 차단은 원격의 브랜치 보호).
 - **뺀 것**: 사내 배포 · Docker Hub 차단 · PowerShell 병기 · 서비스 버전 · 디자인 규칙(프로젝트 전용). superpowers는 끄지 않고 우선순위만 적었다(사용자 결정 2026-12-31).
 
 ## 2026-08-05

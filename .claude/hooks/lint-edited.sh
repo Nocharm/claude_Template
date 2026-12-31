@@ -3,7 +3,8 @@
 # Uses only linters installed in the project (nearest node_modules or .venv, walking up); does nothing without them.
 set -u
 
-file=$(python3 -c 'import json, sys; print(json.load(sys.stdin).get("tool_input", {}).get("file_path", ""))')
+# -I: never import a json.py that happens to sit in the current folder.
+file=$(python3 -I -c 'import json, sys; print(json.load(sys.stdin).get("tool_input", {}).get("file_path", ""))')
 [ -n "$file" ] && [ -f "$file" ] || exit 0
 dir=$(cd "$(dirname "$file")" && pwd -P)
 file="$dir/$(basename "$file")"
@@ -13,6 +14,8 @@ root=$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null) || exit 0
 common=$(git -C "$dir" rev-parse --path-format=absolute --git-common-dir 2>/dev/null) || exit 0
 project_common=$(git -C "${CLAUDE_PROJECT_DIR:-/}" rev-parse --path-format=absolute --git-common-dir 2>/dev/null) || exit 0
 [ "$common" = "$project_common" ] || exit 0
+# Ignored files (downloads, extracted archives, build output) are not ours: do not run binaries found next to them.
+git -C "$root" check-ignore -q "$file" && exit 0
 
 # Print the nearest folder, from the edited file up to the repository root, that contains the given executable.
 find_base() {
